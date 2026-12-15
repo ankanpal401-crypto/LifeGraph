@@ -1,54 +1,42 @@
-﻿
-import logging
+﻿import logging
 
+from app.config.settings import settings
 from app.models.memory import Memory
-
-from app.services.search_service import (
-    index_memory,
-    delete_memory_embedding
-)
-
-from app.database.chroma_db import get_memory_collection
-
 
 logger = logging.getLogger(__name__)
 
 
-# ==========================================
-# SAFELY INDEX A MEMORY
-# ==========================================
-
 def safely_index_memory(memory):
     """
-    Index a committed SQLite memory in ChromaDB.
+    Index a memory only when AI features are enabled.
     """
 
+    if not settings.ENABLE_AI_FEATURES:
+        return False
+
     try:
+        from app.services.search_service import index_memory
+
         return index_memory(memory)
 
     except Exception:
-
         logger.exception(
-            "Could not index memory ID %s in ChromaDB",
+            "Could not index memory ID %s",
             memory.id
         )
-
         return False
 
 
-# ==========================================
-# SAFELY DELETE MEMORY EMBEDDING
-# ==========================================
+def safely_delete_memory_embedding(memory_id, user_id):
+    """
+    Delete an embedding only when AI features are enabled.
+    """
 
-def safely_delete_memory_embedding(
-    memory_id,
-    user_id
-):
-    """
-    Remove a deleted memory from ChromaDB.
-    """
+    if not settings.ENABLE_AI_FEATURES:
+        return False
 
     try:
+        from app.services.search_service import delete_memory_embedding
 
         delete_memory_embedding(
             memory_id=memory_id,
@@ -58,39 +46,38 @@ def safely_delete_memory_embedding(
         return True
 
     except Exception:
-
         logger.exception(
             "Could not delete embedding for memory ID %s",
             memory_id
         )
-
         return False
 
 
-# ==========================================
-# SYNCHRONIZE USER MEMORIES
-# ==========================================
-
 def sync_user_memories(db, user_id):
     """
-    Synchronize one user's SQLite memories with ChromaDB.
-
-    Existing memories are indexed.
-    Stale embeddings belonging to this user are removed.
-    Other users' embeddings are never modified.
+    Synchronize a user's memories with ChromaDB.
     """
+
+    if not settings.ENABLE_AI_FEATURES:
+        return {
+            "enabled": False,
+            "total_memories": 0,
+            "indexed_count": 0,
+            "failed_count": 0,
+            "stale_embeddings_removed": 0
+        }
 
     if user_id is None:
         raise ValueError("User ID is required.")
 
+    from app.services.search_service import index_memory
+    from app.database.chroma_db import get_memory_collection
+
     user_id = int(user_id)
 
-    # Load only this user's SQLite memories.
     memories = (
         db.query(Memory)
-        .filter(
-            Memory.user_id == user_id
-        )
+        .filter(Memory.user_id == user_id)
         .all()
     )
 
@@ -102,34 +89,26 @@ def sync_user_memories(db, user_id):
     indexed_count = 0
     failed_count = 0
 
-    # Index existing SQLite memories.
     for memory in memories:
-
-        if safely_index_memory(memory):
-            indexed_count += 1
-        else:
+        try:
+            if index_memory(memory):
+                indexed_count += 1
+        except Exception:
             failed_count += 1
+            logger.exception(
+                "Could not index memory ID %s",
+                memory.id
+            )
 
-    # Find existing ChromaDB embeddings
-    # belonging only to this user.
     collection = get_memory_collection()
 
     existing = collection.get(
-        where={
-            "user_id": user_id
-        },
-        include=[
-            "metadatas"
-        ]
+        where={"user_id": user_id},
+        include=["metadatas"]
     )
 
-    existing_ids = existing.get(
-        "ids",
-        []
-    )
+    existing_ids = existing.get("ids", [])
 
-    # Remove embeddings without a matching
-    # SQLite memory record.
     stale_ids = [
         embedding_id
         for embedding_id in existing_ids
@@ -137,22 +116,16 @@ def sync_user_memories(db, user_id):
     ]
 
     if stale_ids:
-
         try:
-
-            collection.delete(
-                ids=stale_ids
-            )
-
+            collection.delete(ids=stale_ids)
         except Exception:
-
             logger.exception(
-                "Could not remove stale embeddings "
-                "for user ID %s",
+                "Could not remove stale embeddings for user ID %s",
                 user_id
             )
 
     return {
+        "enabled": True,
         "total_memories": len(memories),
         "indexed_count": indexed_count,
         "failed_count": failed_count,
