@@ -1,0 +1,516 @@
+/* ==========================================
+   LIFEGRAPH SETTINGS PAGE
+========================================== */
+
+.settings-page {
+    width: 100%;
+    min-height: 100%;
+    color: #f5f5f5;
+    animation: settingsFadeIn 0.35s ease;
+}
+
+@keyframes settingsFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* HEADER */
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.settings-eyebrow {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #eab308;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.settings-header h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.settings-header p {
+    margin: 9px 0 0;
+    color: #858585;
+    font-size: 13px;
+}
+
+
+/* LAYOUT */
+
+.settings-layout {
+    display: grid;
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+
+/* SETTINGS MENU */
+
+.settings-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 18px 12px;
+    background: #111111;
+    border: 1px solid #252525;
+    border-radius: 13px;
+}
+
+.settings-menu-title {
+    padding: 5px 10px 12px;
+    color: #666666;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.settings-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 12px 11px;
+    color: #999999;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 550;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.settings-menu-item:hover {
+    color: #ffffff;
+    background: #1b1b1b;
+}
+
+.settings-menu-item.active {
+    color: #facc15;
+    background: rgba(234, 179, 8, 0.09);
+    border-color: rgba(234, 179, 8, 0.18);
+}
+
+.settings-menu-item.active svg {
+    color: #facc15;
+}
+
+
+/* CONTENT PANEL */
+
+.settings-content {
+    min-width: 0;
+    padding: 28px;
+    background: #111111;
+    border: 1px solid #252525;
+    border-radius: 13px;
+}
+
+.settings-section-heading {
+    margin-bottom: 25px;
+}
+
+.settings-section-heading h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.settings-section-heading p {
+    margin: 8px 0 0;
+    color: #858585;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* PROFILE CARD */
+
+.settings-profile-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 19px;
+    margin-bottom: 24px;
+    background: #191919;
+    border: 1px solid #292929;
+    border-radius: 10px;
+}
+
+.settings-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    color: #171717;
+    background: #facc15;
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.settings-profile-card h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.settings-profile-card p {
+    margin: 6px 0 0;
+    color: #888888;
+    font-size: 11px;
+}
+
+
+/* PROFILE FIELDS */
+
+.settings-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.settings-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.settings-field label {
+    color: #aaaaaa;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.settings-readonly {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    padding: 0 13px;
+    color: #d0d0d0;
+    background: #191919;
+    border: 1px solid #292929;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+
+/* OPTION CARDS */
+
+.settings-option-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    margin-bottom: 12px;
+    background: #191919;
+    border: 1px solid #292929;
+    border-radius: 10px;
+    transition: border-color 0.2s ease;
+}
+
+.settings-option-card:hover {
+    border-color: #414141;
+}
+
+.settings-option-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    color: #facc15;
+    background: rgba(234, 179, 8, 0.09);
+    border-radius: 9px;
+}
+
+.settings-option-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.settings-option-content h3 {
+    margin: 0;
+    color: #eeeeee;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.settings-option-content p {
+    margin: 6px 0 0;
+    color: #858585;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* CHOICE BUTTON */
+
+.settings-choice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 75px;
+    padding: 9px 12px;
+    color: #aaaaaa;
+    background: #242424;
+    border: 1px solid #383838;
+    border-radius: 7px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.settings-choice:hover {
+    color: #ffffff;
+    border-color: #666666;
+}
+
+.settings-choice.selected {
+    color: #facc15;
+    background: rgba(234, 179, 8, 0.1);
+    border-color: rgba(234, 179, 8, 0.35);
+}
+
+
+/* STATUS */
+
+.settings-status {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.09);
+    border: 1px solid rgba(34, 197, 94, 0.17);
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.settings-status.pending {
+    color: #facc15;
+    background: rgba(234, 179, 8, 0.09);
+    border-color: rgba(234, 179, 8, 0.2);
+}
+
+
+/* TOGGLE */
+
+.settings-toggle {
+    position: relative;
+    flex-shrink: 0;
+    width: 43px;
+    height: 24px;
+    padding: 3px;
+    background: #383838;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.settings-toggle span {
+    display: block;
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.settings-toggle.enabled {
+    background: #ca9f08;
+}
+
+.settings-toggle.enabled span {
+    transform: translateX(19px);
+}
+
+
+/* ACTION BUTTON */
+
+.settings-action-button {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    color: #171717;
+    background: #facc15;
+    border: none;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.settings-action-button:hover {
+    background: #eab308;
+    transform: translateY(-1px);
+}
+
+
+/* INFO NOTE */
+
+.settings-info-note {
+    padding: 13px 15px;
+    margin-top: 19px;
+    color: #999999;
+    background: rgba(234, 179, 8, 0.045);
+    border: 1px solid rgba(234, 179, 8, 0.12);
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ABOUT */
+
+.settings-about-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    margin-bottom: 18px;
+    background: #191919;
+    border: 1px solid #292929;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.settings-about-card img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.settings-about-card h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 19px;
+}
+
+.settings-about-card p {
+    margin: 8px 0 13px;
+    color: #888888;
+    font-size: 11px;
+}
+
+.settings-about-card span {
+    padding: 6px 11px;
+    color: #facc15;
+    background: rgba(234, 179, 8, 0.1);
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* MESSAGE */
+
+.settings-message {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+
+/* FOOTER */
+
+.settings-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 22px;
+    margin-top: 28px;
+    color: #666666;
+    border-top: 1px solid #292929;
+    font-size: 10px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .settings-layout {
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 14px;
+    }
+    .settings-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .settings-layout {
+        grid-template-columns: 1fr;
+    }
+    .settings-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .settings-menu-title {
+        grid-column: 1 / -1;
+    }
+    .settings-content {
+        padding: 18px;
+    }
+    .settings-fields {
+        grid-template-columns: 1fr;
+    }
+    .settings-header h1 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 420px) {
+    .settings-menu {
+        grid-template-columns: 1fr;
+    }
+    .settings-option-card {
+        flex-wrap: wrap;
+    }
+    .settings-option-content {
+        flex-basis: calc(100% - 60px);
+    }
+    .settings-choice,
+    .settings-status,
+    .settings-toggle,
+    .settings-action-button {
+        margin-left: auto;
+    }
+}
