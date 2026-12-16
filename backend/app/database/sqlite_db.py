@@ -1,10 +1,25 @@
 
 import re
+from pathlib import Path
 
 from sqlalchemy import create_engine, text
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 from app.config.settings import settings
+
+
+# Ensure the SQLite database directory exists before creating the engine.
+database_url = make_url(settings.DATABASE_URL)
+
+if database_url.get_backend_name() == "sqlite":
+    database_path = database_url.database
+
+    if database_path and database_path != ":memory:":
+        Path(database_path).parent.mkdir(
+            parents=True,
+            exist_ok=True
+        )
 
 
 engine = create_engine(
@@ -42,7 +57,7 @@ def init_db():
     # Create tables that do not exist yet.
     Base.metadata.create_all(bind=engine)
 
-    # Safely add username to an existing users table.
+    # Safely add username and role to an existing users table.
     with engine.begin() as connection:
 
         columns = connection.execute(
@@ -121,7 +136,7 @@ def init_db():
             )
         )
 
-            # Safely add role column to existing users.
+        # Safely add role column to existing users.
         columns = connection.execute(
             text("PRAGMA table_info(users)")
         ).fetchall()
